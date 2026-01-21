@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sara 🖤</title>
+
+  <!-- ================== STYLES ================== -->
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #14141a;
+      --text: #f5f5f7;
+      --muted: #b6b6c2;
+      --accent: #ff4da6; /* Hello Kitty pink */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a1a22, transparent), var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('hello-kitty.png') center/120px repeat;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.06em;
+    }
+
+    .neon {
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(255,77,166,.45);
+    }
+
+    .subtitle { color: var(--muted); margin-top: 10px; }
+
+    .pill {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1f1f2a, #111117);
+      border: 1px solid #242436;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .section {
+      padding: 64px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #161620, #0f0f15);
+      border: 1px solid #23233a;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .card img, .card video {
+      width: 100%;
+      border-radius: 14px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid #23233a;
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff4da6, #ff7cc2);
+      color: #0b0b0f;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(255,77,166,.35);
+    }
+
+    footer {
+      padding: 40px 20px 60px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Floating icons */
+    .float {
+      position: absolute;
+      animation: float 14s linear infinite;
+      opacity: .6;
+    }
+
+    .f1 { top: 12%; left: 6%; }
+    .f2 { top: 70%; left: 80%; animation-duration: 18s; }
+    .f3 { top: 35%; left: 70%; animation-duration: 22s; }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Confetti + hearts */
+    .confetti, .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .heart { color: #ff4da6; }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Cake */
+    .cake {
+      margin: 30px auto;
+      width: 160px;
+      height: 120px;
+      background: #ffb6c1;
+      border-radius: 12px 12px 20px 20px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    }
+
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: #ff7cc2;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .candle {
+      position: absolute;
+      top: -40px;
+      width: 10px;
+      height: 30px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -14px;
+      left: -4px;
+      width: 18px;
+      height: 18px;
+      background: gold;
+      border-radius: 50%;
+      animation: flicker .6s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+
+  <!-- ================== AUDIO ================== -->
+  <audio id="bgm" src="birthday-music.mp3" autoplay loop></audio>
+
+  <!-- ================== SCRIPTS ================== -->
+  <script>
+    // Confetti + hearts
+    function drop(symbol) {
+      const el = document.createElement('div');
+      el.className = symbol === 'heart' ? 'heart' : 'confetti';
+      el.textContent = symbol === 'heart' ? '💖' : '🎉';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }
+
+    setInterval(() => drop('confetti'), 700);
+    setInterval(() => drop('heart'), 1000);
+
+    // Blow candles
+    function blowCandles() {
+      document.querySelectorAll('.flame').forEach(f => f.style.display = 'none');
+      alert('🎉 Happy Birthday Sara! Make a wish 🖤');
+    }
+
+    // Car sound
+    function carSound() {
+      const audio = new Audio('car-sound.mp3');
+      audio.play();
+    }
+
+    // Autoplay fix
+    window.addEventListener('click', () => {
+      const bgm = document.getElementById('bgm');
+      if (bgm && bgm.paused) bgm.play();
+    });
+
+    // Ronaldo popup (FIXED STRING)
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        alert("'Happy Birthday Sara may allah bless you with good things 🖤");
+      }, 2000);
+    });
+
+    // Hello Kitty cursor
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.cursor = "url('https://cur.cursors-4u.net/anime/ani-12/ani1136.cur'), auto";
+    });
+  </script>
+</head>
+
+<body>
+
+<header>
+  <img class="float f1" src="kitty-bow.png" width="40" alt="" />
+  <img class="float f2" src="football.png" width="42" alt="" />
+  <img class="float f3" src="car.png" width="44" alt="" />
+
+  <div>
+    <h1 class="title">🎂 HAPPY BIRTHDAY <span class="neon">SARA</span> 🖤 🎂</h1>
+    <p class="subtitle">Made by me just for you with love ✨</p>
+    <div class="pill">
+      <span>Enjoy your special dayy</span>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <h2>Preettyyy Laddyy ✨</h2>
+  <div class="grid">
+    <div class="card"><img src="s1.jpeg" alt="" /></div>
+    <div class="card"><img src="s2.jpeg" alt="" /></div>
+    <div class="card"><img src="s3.jpeg" alt="" /></div>
+    <div class="card"><img src="s4.jpeg" alt="" /></div>
+    <div class="card"><img src="s5.jpeg" alt="" /></div>
+    <div class="card"><img src="s6.jpeg" alt="" /></div>
+     <div class="card"><img src="s7.jpeg" alt="" /></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Spotlight Video 🎬</h2>
+  <div class="card">
+    <video src="bd.mp4" controls></video>
+  </div>
+</section>
+
+<section class="section">
+
+  <div class="cake">
+    <div class="candle" style="left:30px"><div class="flame"></div></div>
+    <div class="candle" style="left:75px"><div class="flame"></div></div>
+    <div class="candle" style="left:120px"><div class="flame"></div></div>
+  </div>
+
+  <div style="text-align:center">
+    <button class="cta" onclick="blowCandles()">🕯️ Blow the Candles</button>
+  </div>
+
+   <h2>A Birthday Note 💖</h2>
+  <div class="card" style="margin-top:20px">
+    <p>
+      Dear Sara 🖤,<br><br>
+Happy Birthday to my bbg who truly means sooo much to me 🤍🎂   
+ I might be the last one to wish you because you know i sleep early but i really wish that this will make you happy🥹🥺
+ honestly don’t even know where to start because words will never be enough to explain how grateful I am to have you in my life. You’re not just a friend, you’re someone who makes ordinary days feel special just by being there. You always have a special place in my heart❤️‍🩹.
+Thank you for being the person who always stands for you and make you feel better, stays even when things aren’t easy. Thank you for everythingyou did for me, silly laughs, shared secrets, and memories that I’ll forever hold close to my heart.
+On your special day,May allah bless you with endless happiness, good health, all the success you truly deserve. May this year bring you closer to your dreams, surround you with genuine people, and give you reasons to smile every single day. Never forget how loved🫶🏻, appreciated,
+You make ordinary days brighter just by being you. Your smile, your kindness,
+and your energy leave a mark on everyone lucky enough to know you.<br><br>
+May this year bring big dreams, soft moments, loud laughter, and endless wins.
+ Never forget how loved, special, and amazing you truly are.<br><br>
+Happy Birthday keep shining always ✨
+    </p>
+  </div>
+</section>
+
+<footer>
+    <button class="cta" onclick="carSound()">🏎️ Rev the Engine</button>
+</footer>
+
+</body>
+</html>
